@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import Footer from "../components/Footer";
 import ThemeProvider from "../components/ThemeProvider";
 import SearchWrapper from "../components/SearchWrapper";
+import AntigravityBackground from "../components/AntigravityBackground";
 import siteConfig from "../site.config";
 import { getAllContent } from "../lib/getAllContent";
 
@@ -86,8 +87,14 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){window.__embedHeights=window.__embedHeights||{};window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='embed-height'||typeof d.height!=='number')return;if(d.id)window.__embedHeights[d.id]=Math.ceil(d.height);var frames=document.querySelectorAll('.prose iframe');for(var i=0;i<frames.length;i++){var f=frames[i];if((e.source&&f.contentWindow===e.source)||(d.id&&f.src.indexOf('embed='+d.id)!==-1)){f.style.height=Math.ceil(d.height)+'px';f.setAttribute('scrolling','no');}}});})();`,
+          }}
+        />
         <ThemeProvider>
-          <div className="flex flex-col min-h-screen transition-colors">
+          <AntigravityBackground />
+          <div className="relative z-10 flex flex-col min-h-screen transition-colors">
             <SearchWrapper allContent={allContent} />
             <main className="flex-1 w-full">
               <div className="mx-auto max-w-6xl px-6 pt-6 pb-6">

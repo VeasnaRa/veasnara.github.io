@@ -1,18 +1,26 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Download, Printer } from 'lucide-react'
+import LanguageDropdown from './LanguageDropdown'
 
 /**
  * Toolbar + body of the CV page.
  *
  * `versions` is an array of { code, label, pdf, node }. Every version is
  * rendered on the server and shipped with the page, so switching language is
- * instant and works on a fully static export. The language buttons only appear
+ * instant and works on a fully static export. The language dropdown only appears
  * when there is more than one version.
  */
 export default function CVDocument({ versions = [], showPrint = true }) {
   const [activeCode, setActiveCode] = useState(versions[0]?.code)
+
+  useEffect(() => {
+    const lang = new URLSearchParams(window.location.search).get('lang')
+    if (lang && versions.some(v => v.code === lang)) {
+      setActiveCode(lang)
+    }
+  }, [versions])
 
   if (versions.length === 0) return null
 
@@ -32,28 +40,24 @@ export default function CVDocument({ versions = [], showPrint = true }) {
     <>
       <div className="cv-toolbar print:hidden">
         {versions.length > 1 ? (
-          <div className="cv-langs" role="group" aria-label="CV language">
-            {versions.map(version => (
-              <button
-                key={version.code}
-                type="button"
-                onClick={() => setActiveCode(version.code)}
-                data-active={version.code === current.code}
-                aria-pressed={version.code === current.code}
-                className="cv-lang"
-              >
-                {version.label}
-              </button>
-            ))}
-          </div>
+          <LanguageDropdown
+            versions={versions}
+            activeCode={current.code}
+            onSelect={setActiveCode}
+            align="left"
+          />
         ) : (
           <span />
         )}
 
         <div className="cv-actions">
           {download && (
-            <a href={download.href} download className="cv-action">
-              <Download className="h-4 w-4" />
+            <a
+              href={download.href}
+              download
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-2 text-xs font-semibold hover:opacity-90 transition-opacity"
+            >
+              <Download className="h-3.5 w-3.5" />
               {download.label}
             </a>
           )}
@@ -61,9 +65,9 @@ export default function CVDocument({ versions = [], showPrint = true }) {
             <button
               type="button"
               onClick={() => window.print()}
-              className="cv-action cv-action--ghost"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-800/80 px-4 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-slate-500 dark:hover:border-slate-500 transition-colors cursor-pointer"
             >
-              <Printer className="h-4 w-4" />
+              <Printer className="h-3.5 w-3.5" />
               Print
             </button>
           )}

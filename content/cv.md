@@ -4,33 +4,33 @@ title: CV
 
 <Lead>
 
-**Master 2 student looking for an AI engineering apprenticeship (alternance) starting September 2026.**
+**A Master 2 student is looking for an internship for 6 months in AI Engineer, Data Scientist.**
 
 </Lead>
 
 ## Education
 
 <Entry
-  date="September 2026 – 2027"
+  date="Sept 2026 – 2027"
   location="Évry, France"
   title="Université Paris-Saclay"
-  href="https://www.universite-paris-saclay.fr/formation/master/innovation-entreprise-et-societe/m2-innovation-marches-et-science-des-donnees-imsd"
-  subtitle="Master 2 in Innovation, Markets and Data Science"
+  href="https://www.universite-paris-saclay.fr/formation/master/innovation-entreprise-et-societe/m2-innovation-marches-et-science-des-donnees-imsd#edit-group-presentation"
+  subtitle="Master 2 Innovation, Marchés et Science des Données"
 >
 
-The programme focuses on advanced econometrics, machine learning, deep learning, big data, multidimensional databases, data mining, NoSQL, time series econometrics, multi-core system tools and data architecture.
+The course focuses on advanced econometrics, machine learning, deep learning, big data, multidimensional databases, data mining, time series econometrics, multi-core system tools, data architecture.
 
 </Entry>
 
 <Entry
-  date="September 2024 – 2027"
+  date="Sept 2024 – 2027"
   location="Évry, France"
-  title="École Nationale Supérieure d’Informatique pour l’Industrie et l’Entreprise (ENSIIE)"
+  title="École Nationale Supérieure d’Informatique pour l’Industrie et l’Entreprise"
   href="https://www.ensiie.fr/formation/mathematiques-appliquees"
-  subtitle="Engineering Degree in Applied Mathematics"
+  subtitle="Engineering Degree in Applied Mathematics and Computer Science"
 >
 
-Coursework covers data analysis, machine learning, statistical modelling, pattern recognition and biometrics, regularized regression methods, operations research and object-oriented programming.
+The course focuses on computer science, data analysis, machine learning, pattern recognition and biometrics, statistical modeling, stochastic calculus, operations research, and object-oriented programming.
 
 </Entry>
 
@@ -39,74 +39,73 @@ Coursework covers data analysis, machine learning, statistical modelling, patter
   location="Phnom Penh, Cambodia"
   title="Institute of Technology of Cambodia (ITC)"
   href="https://itc.edu.kh/"
-  subtitle="Engineering Degree in Applied Mathematics and Statistics"
+  subtitle="Engineering degree in Applied Mathematics and Statistics"
 >
 
-Coursework covers computer science, applied mathematics and statistics, data science and machine learning.
+The courses focus on computer science, applied mathematics and statistics, data science, and machine learning.
 
 </Entry>
 
 ## Experience
 
 <Entry
-  date="June 2026 – Sept. 2026"
+  date="June 2026 – Sep 2026"
   location="Évry, France"
-  title="Télécom SudParis"
-  subtitle="AI Engineer Intern"
+  title="EVIDENT – Télécom SudParis"
+  subtitle="AI Research Intern"
 >
 
-***Topic: Multimodal data fusion for the recognition of Activities of Daily Living (ADL)***
+***Topic: Recognition of Activities of Daily Living (ADLs) using Generative AI (LLMs)***
 
-- Designed a modular Python pipeline (cleaning, data exploration and visualization, feature engineering, unsupervised learning) for activity discovery from unlabelled binary and continuous sensor streams
-- Developed a complementary zero-shot recognition approach using large language models (LLM), predicting daily activities directly from unlabelled sensor data
+- Developed an LLM-based zero-shot activity recognition approach: translating sensor time series into temporal natural language description and prompt engineering, enabling zero-shot inference without labeled training data
+- Evaluated local open-source LLMs (Qwen2.5-14B via Hugging Face and Ollama), achieved a score of **96.34% Weighted-F1 and 96.66% Accuracy** on the UCI ADL dataset
 
 </Entry>
 
 <Entry
-  date="May 2025 – Aug. 2025"
+  date="May 2025 – Aug 2025"
   location="Phnom Penh, Cambodia"
-  title="AI Farm Robotics"
-  subtitle="AI Engineer Intern"
+  title="AI FARM ROBOTICS"
+  subtitle="AI Engineer intern"
 >
 
-***Title: Development of a speech-to-speech conversational agent with real-time interruption***
+***Topic: Develop a speech-to-speech conversational agent system with real-time interruption***
 
-- Developed a modular automatic speech recognition (ASR), large language model (LLM) and text-to-speech (TTS) system
-- Designed a real-time speech-to-speech pipeline integrating ASR, LLM and TTS with a multi-threaded architecture allowing concurrent execution, and developed a real-time interruption feature
+- Develop a modular automatic speech recognition (ASR), large language model (LLM), text-to-speech (TTS)
+- Real-time speech-to-speech pipeline integrating ASR, LLM, TTS using a multi-threaded architecture for concurrent execution
+- Develop a real-time interruption feature in which the user can speak to interrupt the system at any time
 
 </Entry>
 
 ## Projects
 
 <Entry
-  date="April 2026 – May 2026"
+  title="VeriLegal RAG — Hybrid RAG Regulatory Assistant"
+  href="https://github.com/VeasnaRa/verilegal-rag"
+  subtitle="Python, LLM, Qdrant"
+>
+
+Developed a regulatory RAG assistant (GDPR, DORA, AI Act) combining hybrid retrieval (semantic and lexical), reranking, and structured LLM generation with verifiable source citations.
+
+</Entry>
+
+<Entry
   title="Natural Language Processing and Analysis of “The Little Prince”"
+  href="https://github.com/VeasnaRa/Natural-Language-Processing-NLP"
   subtitle="Python, NLP"
 >
 
-Complete NLP pipeline (tokenization, word embeddings with Word2Vec, neural networks with self-attention, CamemBERT Transformers) and integration of the Google Gemini LLM for text completion and summary generation.
+Built a complete NLP pipeline (tokenization, Word2Vec word embeddings, self-attention neural networks, CamemBERT Transformers) and integrated the Google Gemini LLM for text completion and summary generation.
 
 </Entry>
 
 <Entry
-  date="Nov. 2025 – Jan. 2026"
-  title="Breast Cancer Survival Classification from Clinical and Genomic Data"
-  href="https://github.com/VeasnaRa/Breast-Cancer-Classification"
-  subtitle="R"
->
-
-Analysis of high-dimensional clinical and genomic data, including multivariate statistical testing, dimensionality reduction, class imbalance handling (SMOTE) and penalized regression models with embedded variable selection.
-
-</Entry>
-
-<Entry
-  date="Oct. 2025 – Dec. 2025"
   title="Credit Score Analysis and Prediction"
   href="https://github.com/VeasnaRa/Credit-Score-Analysis-and-Prediction"
   subtitle="Python, Machine Learning"
 >
 
-Credit risk analysis using statistical methods including data exploration, dimensionality reduction and supervised learning for default classification and credit score regression.
+Analyzed credit risk using statistical methods including data exploration, dimensionality reduction and supervised learning for default classification and credit score regression.
 
 </Entry>
 
@@ -114,48 +113,49 @@ Credit risk analysis using statistical methods including data exploration, dimen
 
 <Block>
 
-**Programming Languages:** Python, R, C, C++, Java, OCaml, SQL, HTML, CSS, PHP
+**Languages:** Python, R, C, C++, Java, OCAML, SQL, HTML, CSS, PHP
 
-**Data Science & AI:** NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn, PyTorch, TensorFlow, Keras, Poetry
+**Libraries:** Numpy, Pandas, Matplotlib, Seaborn, Web Scraping, Scikit-learn, PyTorch, TensorFlow, Pydantic, Hugging Face Transformers
 
-**Tools:** LaTeX, Git, Jupyter, VS Code, Eclipse, Debian, Ubuntu, Windows, Hugging Face Transformers
+**Technologies/Developer Tools:** FastAPI, Typer, Docker, uv, Git, Jupyter, VS Code, Eclipse, Linux, Windows, LaTeX
 
-**Soft Skills:** Curiosity, Creativity, Problem-solving, Teamwork
+**Soft skills:** Curious, Independent, Problem-solving, Teamwork
 
 </Block>
 
 ## Certificates
 
 <Entry
-  date="December 2025"
-  location="Palaiseau, France"
-  title="Hi!ckathon – AI & Data Science Hackathon"
-  subtitle="Organized by the Hi! PARIS Center – AI for Science, Business and Society"
+  date="November 2026"
+  location="Île-de-France, France"
+  title="Hackathon Mobilités 2026 – Spécial Dataviz"
+  href="https://hackathons-mobilites.github.io/hackaviz_2026/?preview=true&projet=5&vue=dataviz"
+  subtitle="Organized by Île-de-France Mobilités – Special Jury Prize Winner (Team Les Isochrones)"
 />
 
 <Entry
-  date="January 2024"
-  location="Phnom Penh, Cambodia"
-  title="Data Science Camp"
-  subtitle="Organized by UNESCO UNITWIN and the Ministry of Education, Republic of Korea"
+  date="December 2025"
+  location="Palaiseau, France"
+  title="Hi!ckathon – AI & Data Science Hackathon"
+  subtitle="Organized by Hi! PARIS Center – AI for Science, Business & Society"
 />
 
 ## Languages
 
 <Block>
 
-- **Khmer:** Native
-- **French:** Intermediate
-- **English:** Fluent
+- **Khmer:** Native proficiency
+- **English:** Professional working proficiency
+- **French:** Limited working proficiency
 
 </Block>
 
-## Interests & Extracurricular
+## Others
 
 <Block>
 
-**Club:** Member of the DataScIIEnce association at ENSIIE
+**Club:** Participation in the DataScIIEnce association at ENSIIE
 
-**Hobbies:** Travelling, football and volleyball
+**Hobbies:** Traveling, Football, Volleyball
 
 </Block>

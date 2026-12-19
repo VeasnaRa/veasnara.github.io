@@ -56,6 +56,11 @@ export default function Header({ allContent = [], searchOpen, setSearchOpen }) {
                   key={item.path}
                   href={item.path}
                   data-active={pathname === item.path}
+                  onClick={() => {
+                    if (item.path === '/' && pathname === '/') {
+                      window.dispatchEvent(new CustomEvent('replay-home-intro'))
+                    }
+                  }}
                   className={`nav-chip${item.color ? ` nav-chip--${item.color}` : ''}`}
                 >
                   {renderIcon(item.icon)}
@@ -104,7 +109,12 @@ export default function Header({ allContent = [], searchOpen, setSearchOpen }) {
                 href={item.path}
                 data-active={pathname === item.path}
                 className={`nav-chip nav-chip--block${item.color ? ` nav-chip--${item.color}` : ''}`}
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  setIsOpen(false)
+                  if (item.path === '/' && pathname === '/') {
+                    window.dispatchEvent(new CustomEvent('replay-home-intro'))
+                  }
+                }}
               >
                 {renderIcon(item.icon)}
                 {item.title}

@@ -12,6 +12,7 @@ import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import TableOfContents from '../../../components/TableOfContents'
+import EmbedResizer from '../../../components/EmbedResizer'
 import { mdxComponents } from '../../../components/MDXComponents'
 import Tags from '../../../components/Tags'
 import siteConfig from '../../../site.config'
@@ -251,6 +252,7 @@ export default async function DynamicPost({ params }) {
               </>
             ) : (
               <div className="prose prose-lg prose-gray dark:prose-invert max-w-none w-full">
+                <EmbedResizer />
                 <MDXRemote
                   source={content}
                   components={mdxComponents}

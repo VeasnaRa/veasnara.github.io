@@ -63,6 +63,7 @@ export default function SearchModal({ isOpen, onClose, allContent }) {
     const iconMap = {
       blog: 'BookOpen',
       projects: 'Code',
+      activities: 'Trophy',
       publications: 'GraduationCap'
     }
     const iconName = iconMap[category] || 'FileText'

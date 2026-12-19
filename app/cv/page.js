@@ -1,46 +1,10 @@
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import Image from 'next/image'
 import CVDocument from '../../components/CVDocument'
 import { cvComponents } from '../../components/CVComponents'
+import { getCvVersions } from '../../lib/cv'
 import siteConfig from '../../site.config'
-
-// Used when cvConfig.languages is not set: a single English CV from content/cv.md
-const DEFAULT_LANGUAGES = [{ code: 'en', label: 'English', file: 'cv', pdf: null }]
-
-/**
- * Every configured language whose markdown file actually exists. A PDF is only
- * advertised once the file is really sitting in public/, so a missing PDF hides
- * the download button instead of producing a broken link.
- */
-function getCvVersions() {
-  const languages = siteConfig.cvConfig?.languages || DEFAULT_LANGUAGES
-
-  return languages.flatMap(language => {
-    const markdownPath = path.join(process.cwd(), 'content', `${language.file}.md`)
-    if (!fs.existsSync(markdownPath)) return []
-
-    const { content } = matter(fs.readFileSync(markdownPath, 'utf8'))
-    const hasPdf = Boolean(language.pdf) &&
-      fs.existsSync(path.join(process.cwd(), 'public', language.pdf))
-
-    if (language.pdf && !hasPdf) {
-      console.warn(
-        `[cv] public${language.pdf} not found — readers of the "${language.label}" CV will be offered another language's PDF, or none if there is none.`
-      )
-    }
-
-    return [{
-      code: language.code,
-      label: language.label,
-      pdf: hasPdf ? language.pdf : null,
-      content
-    }]
-  })
-}
 
 export async function generateMetadata() {
   return {
